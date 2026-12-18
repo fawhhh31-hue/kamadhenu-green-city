@@ -31,6 +31,7 @@ export function AiChatWidget() {
   ]);
 
   const scrollRef = useRef<HTMLDivElement>(null);
+  const nextIdRef = useRef(1);
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -43,7 +44,7 @@ export function AiChatWidget() {
     if (!trimmed || sending) return;
 
     const userMsg: ChatMessage = {
-      id: `u-${Date.now()}`,
+      id: `u-${nextIdRef.current++}`,
       role: "user",
       text: trimmed,
     };
@@ -63,7 +64,7 @@ export function AiChatWidget() {
       setMessages((prev) => [
         ...prev,
         {
-          id: `a-${Date.now()}`,
+          id: `a-${nextIdRef.current++}`,
           role: "assistant",
           text: data.reply || "How else may I assist you?",
           links: data.links,
@@ -73,7 +74,7 @@ export function AiChatWidget() {
       setMessages((prev) => [
         ...prev,
         {
-          id: `err-${Date.now()}`,
+          id: `err-${nextIdRef.current++}`,
           role: "assistant",
           text: "I could not reach the concierge service right now. Please try again.",
         },

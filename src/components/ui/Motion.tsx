@@ -120,7 +120,6 @@ export function AnimatedCounter({
 
   useEffect(() => {
     if (!inView || prefersReduced) {
-      setDisplay(value);
       return;
     }
 
@@ -142,10 +141,12 @@ export function AnimatedCounter({
     return () => cancelAnimationFrame(frameId);
   }, [inView, value, prefersReduced]);
 
+  const renderedValue = prefersReduced ? value : display;
+
   return (
     <span ref={ref} className="tabular-nums">
       {prefix}
-      {display.toFixed(decimals)}
+      {renderedValue.toFixed(decimals)}
       {suffix}
     </span>
   );
