@@ -7,6 +7,7 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
+import { AiChatWidget } from "@/components/layout/AiChatWidget";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -55,6 +56,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-[#F4F0E6] text-[#292720] font-sans">
         {children}
+        <AiChatWidget />
         <WhatsAppButton />
       </body>
     </html>
